@@ -22,11 +22,16 @@ ENTRY = (
     "with 1/2 cup starchy pasta water off heat into a silk cream, fold in spaghetti."
 )
 
+# Bounty gate, enforced in code so a future edit cannot silently break it:
+# the entry must be 1-160 characters, measured in UTF-8 bytes.
+ENTRY_BYTES = ENTRY.encode("utf-8")
+assert 1 <= len(ENTRY_BYTES) <= 160, f"entry is {len(ENTRY_BYTES)} bytes, gate is 1-160"
+
 
 def main():
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(ENTRY)
+    with open("/output/entry.txt", "wb") as f:
+        f.write(ENTRY_BYTES)
 
 
 if __name__ == "__main__":
